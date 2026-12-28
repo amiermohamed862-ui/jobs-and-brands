@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>opt1 home</title>
+<link rel="stylesheet" href="../shared/css/Amiri.css">
+<link rel="stylesheet" href="../shared/css/Cairo.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:390px;height:844px;overflow:hidden;background:#EFE3CB}
+  .phone{position:relative;width:390px;height:844px;overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 80% -10%, #FBF4E3 0%, #F1E5CE 45%, #EADCC0 100%);
+    font-family:"Cairo",sans-serif;color:#241B12}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  }
+  .status{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:13px;font-weight:600;letter-spacing:.5px;position:relative;z-index:2}
+  .status .icons{display:flex;gap:5px;align-items:center;opacity:.9}
+  .content{position:relative;z-index:2;padding:0 22px}
+  .dateline{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.4px;color:#6B5843;padding-bottom:7px;border-bottom:1px solid rgba(36,27,18,.25)}
+  .masthead{font-family:"Amiri",serif;font-weight:700;font-size:40px;line-height:1.3;text-align:center;margin:14px 0 2px;letter-spacing:-.5px;border-bottom:2px dotted rgba(176,141,79,.45);padding-bottom:4px;display:inline-block;width:100%}
+  .tagline{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:#6B5843;letter-spacing:.6px;margin-bottom:12px}
+  .dia{font-size:7px;color:#B08D57}
+  .rule-double{height:5px;border-top:1px solid rgba(36,27,18,.55);border-bottom:1px solid rgba(36,27,18,.55);margin-bottom:20px}
+  .card{position:relative;padding:24px 22px 22px;border-radius:2px}
+  .card.paper{background:#FCF6E7;border:1.4px solid #2A2118;box-shadow:0 2px 0 rgba(42,33,24,.18)}
+  .card.dark{background:#17110A;border:1px solid #B9924F;overflow:hidden;box-shadow:0 10px 24px -12px rgba(23,17,10,.55)}
+  .kicker{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:1.6px;color:#8A7358;margin-bottom:8px}
+  .num{width:20px;height:20px;background:linear-gradient(135deg,#E9CE8B,#B0843C);color:#241B12;display:flex;align-items:center;justify-content:center;font-family:"Amiri",serif;font-weight:700;font-size:12px;border-radius:1px}
+  .ctitle{font-family:"Amiri",serif;font-weight:700;font-size:33px;line-height:1.15;letter-spacing:-.4px}
+  .dark .ctitle{color:#E6C581}
+  .csub{font-size:12.5px;line-height:1.7;margin-top:7px;color:#5E4B38;max-width:250px}
+  .dark .csub{color:#BFAE92}
+  .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+  .open{font-size:11px;letter-spacing:.8px;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .dark .open{color:#E6C581}
+  .arrow{font-size:16px;line-height:1}
+  .seal{position:absolute;left:18px;bottom:16px;width:52px;height:52px;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%, #F2DCA6 0%, #C79A4E 52%, #8E672C 100%);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,240,200,.45)}
+  .seal:after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(58,40,14,.55)}
+  .seal span{font-family:"Amiri",serif;font-weight:700;font-size:20px;color:#3A2810;position:relative;z-index:2}
+  .sheen{position:absolute;top:-40%;left:-30%;width:70%;height:180%;transform:rotate(18deg);
+    background:linear-gradient(90deg,transparent,rgba(233,206,139,.14),transparent);pointer-events:none}
+  .stats{display:flex;align-items:center;justify-content:space-between;margin-top:30px;padding:18px 4px 0;border-top:1px solid rgba(36,27,18,.3)}
+  .stats .st{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .stats .st b{font-family:"Amiri",serif;font-size:24px;font-weight:700;color:#241B12;line-height:1}
+  .stats .st span{font-size:9.5px;color:#7A644B;letter-spacing:1px}
+  .stats .sep{width:1px;height:26px;background:rgba(36,27,18,.22)}
+  .foot{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .foot .line{width:100%;height:1px;background:rgba(36,27,18,.25)}
+  .foot .words{font-family:"Amiri",serif;font-size:15px;color:#6B5843;letter-spacing:1px}
+  .foot .words b{color:#A87C36;font-weight:700}
+  .nav{position:absolute;bottom:0;left:0;right:0;height:74px;background:linear-gradient(#F7EEDA,#F1E5CE);
+    border-top:1px solid rgba(36,27,18,.3);display:flex;align-items:flex-start;justify-content:space-around;padding-top:13px;z-index:3}
+  .nav div{font-size:10.5px;color:#7A644B;display:flex;flex-direction:column;align-items:center;gap:5px;letter-spacing:.3px}
+  .nav .dot{width:5px;height:5px;border-radius:50%;background:#B08D57}
+  .nav .on{color:#241B12;font-weight:700}
+  .nav .on .dot{background:#241B12}
+  .nav svg{opacity:.9}
+  .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:3px;background:rgba(36,27,18,.35);z-index:4}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="grain"></div>
+  <div class="status">
+    <span class="time">٩:٤١</span>
+    <span class="icons">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#241B12"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#241B12"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#241B12"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#241B12" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none"><path d="M7.5 9.5a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z" fill="#241B12"/><path d="M2.6 5.2a7 7 0 019.8 0" stroke="#241B12" stroke-width="1.4" stroke-linecap="round"/><path d="M4.8 7.3a4 4 0 015.4 0" stroke="#241B12" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".5" y=".5" width="19" height="10" rx="3" stroke="#241B12" opacity=".5"/><rect x="2" y="2" width="13" height="7" rx="2" fill="#241B12"/><path d="M21 4v3" stroke="#241B12" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <div class="content">
+    <div class="dateline"><span>الاثنين ٢٨ ديسمبر ٢٠٢٦</span><span>العدد الأول</span></div>
+    <h1 class="masthead">اسم التطبيق</h1>
+    <div class="tagline"><span class="dia">◆</span> حاجة واحدة · طريقين · نفس المكان <span class="dia">◆</span></div>
+    <div class="rule-double"></div>
+
+    <div class="card paper">
+      <div class="kicker"><span class="num">١</span> القسم الأول</div>
+      <div class="ctitle">أدوّر على شغل</div>
+      <div class="csub">٤٥ مهنة مشروحة بالتفصيل، وخطة تدريب من أول يوم لآخر خطوة.</div>
+      <div class="cfoot"><span class="open">افتح القسم</span><span class="arrow">←</span></div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="card dark">
+      <div class="sheen"></div>
+      <div class="kicker" style="color:#A08A66"><span class="num">٢</span> القسم الثاني</div>
+      <div class="ctitle">عندي فكرة براند</div>
+      <div class="csub" style="max-width:230px">حطّ فكرتك في ملف، وخلي المستثمرين والشركا يشوفوه.</div>
+      <div class="cfoot" style="margin-top:12px"><span class="open">افتح القسم</span><span class="arrow">←</span></div>
+      <div class="seal"><span>ب</span></div>
+    </div>
+
+    <div class="stats">
+      <div class="st"><b>٤٥</b><span>مهنة</span></div>
+      <div class="sep"></div>
+      <div class="st"><b>٣٢</b><span>براند</span></div>
+      <div class="sep"></div>
+      <div class="st"><b>١٨</b><span>مستثمر</span></div>
+    </div>
+
+    <div class="foot">
+      <div class="line"></div>
+      <div class="words">ورق <b>·</b> دهب <b>·</b> شغل</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="on"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 7.5L9 3l6 4.5V15H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>الرئيسية</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="6" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6V4.6a1.4 1.4 0 011.4-1.4h2.2a1.4 1.4 0 011.4 1.4V6" stroke="currentColor" stroke-width="1.5"/></svg><span>شغل</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5l2.1 4.4 4.8.7-3.5 3.4.9 4.8L9 13.5l-4.3 2.3.9-4.8L2.1 7.6l4.8-.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>براند</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6.2" r="2.9" stroke="currentColor" stroke-width="1.5"/><path d="M3.2 15.2c.6-3 2.9-4.7 5.8-4.7s5.2 1.7 5.8 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>حسابي</span></div>
+  </div>
+  <div class="homebar"></div>
+</div>
+</body>
+</html>
