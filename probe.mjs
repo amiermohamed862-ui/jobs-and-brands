@@ -1,0 +1,18 @@
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const tab = await (await fetch('http://127.0.0.1:9222/json/new?about:blank', { method: 'PUT' })).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+let id = 0; const pending = new Map();
+ws.addEventListener('message', ev => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } });
+await new Promise(r => ws.addEventListener('open', r));
+const send = (method, params = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+await send('Page.enable'); await send('Runtime.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+await send('Page.navigate', { url: 'http://127.0.0.1:4173/jobs-and-brands/' });
+await sleep(1200);
+const r = await send('Runtime.evaluate', { expression: 'JSON.stringify({iw:innerWidth, ih:innerHeight, dpr:devicePixelRatio, sw:document.documentElement.scrollWidth, appW:document.querySelector(".app")?.getBoundingClientRect().width})', returnByValue: true });
+console.log(r.result.value);
+const m = await send('Page.getLayoutMetrics');
+console.log(JSON.stringify(m.cssLayoutViewport), JSON.stringify(m.cssContentSize));
+const shot = await send('Page.captureScreenshot', { format: 'png' });
+const fs = await import('node:fs'); fs.writeFileSync('/workspace/app/shots/probe.png', Buffer.from(shot.data, 'base64'));
+process.exit(0);

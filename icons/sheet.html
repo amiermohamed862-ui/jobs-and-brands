@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أيقونات</title>
+<link rel="stylesheet" href="../mixmock/css/Noto_Kufi_Arabic.css">
+<link rel="stylesheet" href="../mixmock/css/Readex_Pro.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0D0E10;color:#EFE9DC;font-family:"Readex Pro",sans-serif;width:1240px;padding:40px 44px 44px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #24262B;padding-bottom:18px;margin-bottom:26px}
+  h1{font-family:"Noto Kufi Arabic";font-weight:800;font-size:30px;letter-spacing:-1px}
+  .sub{font-size:12px;color:#8E8E88;margin-top:6px}
+  .pal{display:flex;gap:8px;align-items:center;font-size:11px;color:#9C9C96}
+  .sw{width:16px;height:16px;border-radius:50%;display:inline-block;margin-left:6px;vertical-align:-3px}
+  .rows{display:flex;flex-direction:column;gap:18px}
+  .row{display:flex;align-items:center;gap:22px;background:#141519;border:1px solid #22242A;border-radius:22px;padding:18px 22px}
+  .big{width:180px;height:180px;flex:0 0 180px}
+  .small{width:56px;height:56px;flex:0 0 56px;opacity:.95}
+  .meta{flex:1}
+  .num{display:inline-block;font-family:"Noto Kufi Arabic";font-weight:800;font-size:14px;color:#FF4D1C;background:#1D1F24;border:1px solid #3A2A22;border-radius:9px;padding:2px 12px;line-height:1.6}
+  .name{font-family:"Noto Kufi Arabic";font-weight:800;font-size:22px;margin-top:4px}
+  .line{font-size:12.5px;color:#A9A9A3;margin-top:6px;line-height:1.8}
+  .homescreen{width:56px;height:56px;flex:0 0 56px;border-radius:14px;background:#1B1D21;display:grid;place-items:center}
+  .hs-label{font-size:9px;color:#6F7076;text-align:center;margin-top:4px}
+  .foot{margin-top:24px;font-size:11px;color:#7C7C76;line-height:1.9}
+  svg{display:block}
+  /* large sheet */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cell{background:#141519;border:1px solid #22242A;border-radius:24px;padding:22px;text-align:center}
+  .cell .icon{width:300px;height:300px;margin:0 auto}
+  .cell .cap{font-family:"Noto Kufi Arabic";font-weight:800;font-size:17px;margin-top:16px}
+  .cell .cl{font-size:11.5px;color:#9C9C96;margin-top:5px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>أيقونة التطبيق — ٦ أشكال</h1>
+    <div class="sub">كلها من ألوان التطبيق نفسه · الشكل الكبير وبجانبه حجمه على الشاشة الرئيسية</div>
+  </div>
+  <div class="pal">
+    <span>فحمي <span class="sw" style="background:#0D0E10;border:1px solid #3A3C42"></span></span>
+    <span>برتقالي <span class="sw" style="background:#FF4D1C"></span></span>
+    <span>عاجي <span class="sw" style="background:#EFE9DC"></span></span>
+  </div>
+</div>
+
+<div class="rows" id="rows"></div>
+
+<div class="foot">كل شكل اتعمل بنفس مقاس الأيقونة اللي بيتقصّ على الموبايل (زوايا مدوّرة)، والشكل الصغير جنبه هو نفس الأيقونة على الشاشة الرئيسية. مفيش اسم تطبيق جوّه الأيقونة، فمفيش حاجة هتتغير لما تختار الاسم.</div>
+
+<script src="icons.js"></script>
+<script>const rows = document.getElementById("rows");
+icons.forEach((ic, i) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <div class="big">${mask('m'+i, ic.svg)}</div>
+    <div class="homescreen"><div class="small">${mask('s'+i, ic.svg)}</div></div>
+    <div class="meta">
+      <div class="num">شكل ${ic.n}</div>
+      <div class="name">${ic.name}</div>
+      <div class="line">${ic.line}</div>
+    </div>`;
+  rows.appendChild(row);
+});
+</script>
+</body>
+</html>

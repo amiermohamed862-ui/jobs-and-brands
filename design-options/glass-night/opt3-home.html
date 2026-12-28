@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>opt3 home</title>
+<link rel="stylesheet" href="../shared/css/IBM_Plex_Sans_Arabic.css">
+<link rel="stylesheet" href="../shared/css/Readex_Pro.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:390px;height:844px;overflow:hidden;background:#06070E}
+  .phone{position:relative;width:390px;height:844px;overflow:hidden;background:#06070E;font-family:"IBM Plex Sans Arabic",sans-serif;color:#EDEDF6}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .o1{width:300px;height:300px;background:#6D5BFF;opacity:.55;top:-120px;right:-90px}
+  .o2{width:280px;height:280px;background:#2BD9C8;opacity:.28;bottom:60px;left:-110px}
+  .o3{width:220px;height:220px;background:#FF9E7A;opacity:.16;top:330px;right:-70px}
+  .noise{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E")}
+  .status{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:13px;font-weight:500;position:relative;z-index:4}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:4px 22px 0;position:relative;z-index:4}
+  .brand{display:flex;align-items:center;gap:9px}
+  .ring{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,#6D5BFF,#2BD9C8,#FFB48A,#6D5BFF);position:relative}
+  .ring:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#06070E}
+  .brand .nm{font-size:12px;letter-spacing:1.4px;color:#B9B9CE}
+  .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#8A7BFF,#2BD9C8);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0A0B16}
+  .hero{padding:26px 22px 0;position:relative;z-index:4}
+  .eyebrow{font-size:9px;letter-spacing:4px;color:#8A8AA6}
+  h1{font-weight:300;font-size:38px;line-height:1.35;letter-spacing:-.5px;margin-top:12px}
+  h1 .g{background:linear-gradient(100deg,#A98BFF 0%,#7FD9E8 60%,#4FE3CE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+  .sub{font-size:12px;line-height:1.8;color:#9C9CB6;margin-top:10px;max-width:270px}
+  .cards{padding:24px 20px 0;position:relative;z-index:4;display:flex;flex-direction:column;gap:13px}
+  .glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+  .path{height:118px;display:flex;align-items:center;gap:14px;padding:0 18px;position:relative;overflow:hidden}
+  .path .ic{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+  .ic-teal{background:linear-gradient(145deg,#2BD9C8,#1D8F9E)}
+  .ic-vio{background:linear-gradient(145deg,#8A7BFF,#5B3FD8)}
+  .path .tx{flex:1}
+  .path h2{font-size:16px;font-weight:600;letter-spacing:-.2px}
+  .path p{font-size:10.5px;color:#9E9EB8;margin-top:5px}
+  .path .ch{color:#6E6E8C;font-size:15px}
+  .path .glow{position:absolute;left:-40px;top:-40px;width:120px;height:120px;border-radius:50%;filter:blur(40px);opacity:.35}
+  .resume{margin:13px 20px 0;height:58px;border-radius:20px;display:flex;align-items:center;gap:11px;padding:0 15px;position:relative;z-index:4}
+  .resume .lbl{font-size:9px;letter-spacing:.6px;color:#8A8AA6}
+  .resume .nm{font-size:11.5px;margin-top:3px}
+  .prog{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .prog i{display:block;height:100%;width:43%;background:linear-gradient(90deg,#6D5BFF,#2BD9C8);border-radius:3px}
+  .strip{margin:14px 20px 0;height:64px;display:flex;align-items:center;justify-content:space-around;position:relative;z-index:4}
+  .strip .st{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .strip .st b{font-size:17px;font-weight:500;letter-spacing:.5px;background:linear-gradient(100deg,#C9BDFF,#7FE6D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .strip .st span{font-size:8.5px;color:#8A8AA6;letter-spacing:1.4px}
+  .strip .sep{width:1px;height:24px;background:rgba(255,255,255,.1)}
+  .nav{position:absolute;bottom:26px;left:20px;right:20px;height:64px;border-radius:22px;background:rgba(18,20,34,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-around;z-index:5}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8.5px;color:#7E7E9A}
+  .nav .on{color:#EDEDF6}
+  .nav .dot{width:4px;height:4px;border-radius:50%;background:linear-gradient(90deg,#6D5BFF,#2BD9C8);margin-top:1px}
+  .nav svg{stroke:#7E7E9A}
+  .nav .on svg{stroke:#A98BFF}
+  .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:3px;background:rgba(237,237,246,.35);z-index:6}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="noise"></div>
+
+  <div class="status"><span class="time">9:41</span>
+    <span style="display:flex;gap:5px;align-items:center">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#EDEDF6"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#EDEDF6"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#EDEDF6"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#EDEDF6" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none"><circle cx="7.5" cy="8.4" r="1.3" fill="#EDEDF6"/><path d="M2.6 5.2a7 7 0 019.8 0" stroke="#EDEDF6" stroke-width="1.4" stroke-linecap="round"/><path d="M4.8 7.3a4 4 0 015.4 0" stroke="#EDEDF6" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".5" y=".5" width="19" height="10" rx="3" stroke="#EDEDF6" opacity=".45"/><rect x="2" y="2" width="13" height="7" rx="2" fill="#EDEDF6"/><path d="M21 4v3" stroke="#EDEDF6" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+    </span>
+  </div>
+
+  <div class="top">
+    <div class="brand"><div class="ring"></div><div class="nm">اسم التطبيق</div></div>
+    <div class="av">أ</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">تطبيق واحد</div>
+    <h1>اختار <span class="g">طريقك</span><br>وابدأ من هنا</h1>
+    <div class="sub">شغل يليق بيك، أو براند يبدأ منك. الاتنين في مكان واحد.</div>
+  </div>
+
+  <div class="cards">
+    <div class="glass path">
+      <div class="glow" style="background:#2BD9C8"></div>
+      <div class="ic ic-teal">
+        <svg width="21" height="21" viewBox="0 0 21 21" fill="none"><rect x="3" y="7" width="15" height="11" rx="2.5" stroke="#04231F" stroke-width="1.6"/><path d="M7.5 7V5.2A1.7 1.7 0 019.2 3.5h2.6a1.7 1.7 0 011.7 1.7V7" stroke="#04231F" stroke-width="1.6"/><path d="M3 11.5h15" stroke="#04231F" stroke-width="1.4" opacity=".7"/></svg>
+      </div>
+      <div class="tx">
+        <h2>أدوّر على شغل</h2>
+        <p>٤٥ مهنة · خطة تدريب من الصفر</p>
+      </div>
+      <div class="ch">›</div>
+    </div>
+
+    <div class="glass path">
+      <div class="glow" style="background:#8A7BFF"></div>
+      <div class="ic ic-vio">
+        <svg width="21" height="21" viewBox="0 0 21 21" fill="none"><path d="M10.5 3.5l2.4 5.1 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z" stroke="#120B33" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tx">
+        <h2>عندي فكرة براند</h2>
+        <p>ملف براند · مستثمرين وشركا</p>
+      </div>
+      <div class="ch">›</div>
+    </div>
+  </div>
+
+  <div class="glass resume">
+    <div style="flex:0 0 auto">
+      <div class="lbl">كمّل من حيث وقفت</div>
+      <div class="nm">خطة الشيف · خطوة ٣ من ٧</div>
+    </div>
+    <div class="prog"><i></i></div>
+  </div>
+
+  <div class="glass strip">
+    <div class="st"><b>٤٥</b><span>مهنة</span></div><div class="sep"></div>
+    <div class="st"><b>٣٢</b><span>براند</span></div><div class="sep"></div>
+    <div class="st"><b>١٨</b><span>مستثمر</span></div>
+  </div>
+
+  <div class="nav">
+    <div class="on"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 7.5L9 3l6 4.5V15H3z" stroke-width="1.5" stroke-linejoin="round"/></svg><span>الرئيسية</span><i class="dot"></i></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="6" width="13" height="9" rx="2" stroke-width="1.5"/><path d="M6.5 6V4.6a1.4 1.4 0 011.4-1.4h2.2a1.4 1.4 0 011.4 1.4V6" stroke-width="1.5"/></svg><span>شغل</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5l2.1 4.4 4.8.7-3.5 3.4.9 4.8L9 13.5l-4.3 2.3.9-4.8L2.1 7.6l4.8-.7z" stroke-width="1.4" stroke-linejoin="round"/></svg><span>براند</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6.2" r="2.9" stroke-width="1.5"/><path d="M3.2 15.2c.6-3 2.9-4.7 5.8-4.7s5.2 1.7 5.8 4.7" stroke-width="1.5" stroke-linecap="round"/></svg><span>حسابي</span></div>
+  </div>
+  <div class="homebar"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+import { writeFileSync } from 'node:fs';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PORT = process.env.P || 9480;
+const BASE = 'http://127.0.0.1:4173/jobs-and-brands/';
+const tab = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+let id = 0; const pending = new Map(); const errors = [];
+ws.addEventListener('message', ev => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails?.text || 'ex'); if (m.method === 'Network.responseReceived') { const r = m.params.response; if (r.url.includes('generativelanguage')) errors.push('HTTP ' + r.status + ' ' + r.url.slice(0, 60)); } });
+await new Promise(r => ws.addEventListener('open', r));
+const send = (m, p = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+const js = async e => (await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true })).result.value;
+const shot = async name => { const { data } = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(`/workspace/app/icons/final/${name}.png`, Buffer.from(data, 'base64')); };
+const type = async (txt) => {
+  await js(`(()=>{const i=document.querySelector('.chatbox input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,${JSON.stringify(txt)});i.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await sleep(150);
+  await js("(()=>{document.querySelector('.chatbox button').click()})()");
+  await sleep(6000);
+};
+await send('Page.navigate', { url: BASE + '#/chat' }); await sleep(2500);
+const out = {};
+await type('١٢ ساعة بـ٥٠٠٠ ده كويس؟');
+out.q1 = await js("document.querySelectorAll('.bubble.them')[0]?.innerText");
+await type('إيه شغل الكاشير؟');
+out.q2 = await js("document.querySelectorAll('.bubble.them')[0]?.innerText");
+
+await js("window.scrollTo(0,0)"); await sleep(400); await shot('ai-1');
+await js("window.scrollTo(0,700)"); await sleep(400); await shot('ai-2');
+console.log(JSON.stringify({ out, errors }, null, 1));
+process.exit(0);

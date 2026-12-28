@@ -1,0 +1,31 @@
+import { writeFileSync } from 'node:fs';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PORT = process.env.P || 9402;
+const BASE = 'http://127.0.0.1:4173/jobs-and-brands/';
+const tab = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+let id = 0; const pending = new Map(); const errors = [];
+ws.addEventListener('message', ev => {
+  const m = JSON.parse(ev.data);
+  if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
+  if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails?.text || 'ex');
+});
+await new Promise(r => ws.addEventListener('open', r));
+const send = (m, p = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+await send('Page.enable'); await send('Runtime.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+const js = async e => (await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true })).result.value;
+const shot = async name => { const { data } = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(`/workspace/app/icons/final/${name}.png`, Buffer.from(data, 'base64')); };
+await send('Page.navigate', { url: BASE + '#/offer' }); await sleep(2000);
+await js(`(()=>{const el=[...document.querySelectorAll('.chip')].find(b=>(b.textContent||'').includes('ويتر ٦٠٠٠'));el.click();})()`);
+await sleep(700);
+const texts = {};
+texts.verdict = await js("document.querySelectorAll('h2')[0]?.parentElement?.innerText");
+texts.numbers = await js("[...document.querySelectorAll('.card')].map(c=>c.innerText).find(t=>t.includes('سعر ساعتك'))");
+texts.script = await js("document.querySelector('.card.ivory')?.innerText");
+texts.chips = await js("[...document.querySelectorAll('.chip')].map(c=>c.innerText).slice(0,9)");
+await js("document.querySelectorAll('h2')[0].scrollIntoView({block:'center'})"); await sleep(400); await shot('chk-verdict');
+await js("[...document.querySelectorAll('.card')].find(c=>c.innerText.includes('سعر ساعتك')).scrollIntoView({block:'center'})"); await sleep(400); await shot('chk-numbers');
+await js("document.querySelector('.chatbox')?.scrollIntoView({block:'center'})"); await sleep(400); await shot('chk-chat');
+console.log(JSON.stringify({ texts, errors }, null, 1));
+process.exit(0);
