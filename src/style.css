@@ -131,6 +131,9 @@ p{margin:0}
 .chatbox{display:flex; gap:8px; align-items:flex-end; margin-top:14px}
 .chatbox input{flex:1; background:var(--ivory); color:#121316; border:0; border-radius:14px; padding:13px; font-size:13px; outline:none}
 .chatbox button{width:48px; height:48px; border-radius:14px; background:var(--orange); border:0; color:#160D08; display:grid; place-items:center; cursor:pointer}
+.chatbox .pic{width:48px; height:48px; border-radius:14px; background:#26282D; border:0; color:#EDEDF0; font-size:11px; font-family:inherit; display:grid; place-items:center; cursor:pointer; flex:0 0 auto}
+.chatbox .pic:active{transform:scale(.97)}
+
 .seal{width:52px; height:52px; border-radius:50%; background:conic-gradient(from 210deg,#FF4D1C,#FF9B7A,#FF4D1C); display:grid; place-items:center; flex:0 0 52px; position:relative}
 .seal:after{content:""; position:absolute; inset:4px; border-radius:50%; background:var(--card)}
 .seal span{position:relative; z-index:2; font-family:var(--kufi); font-size:9px; font-weight:800; color:var(--ivory)}
