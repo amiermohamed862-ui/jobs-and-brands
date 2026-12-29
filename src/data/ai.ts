@@ -29,12 +29,21 @@ const COOL_STORE = 'app.aiCool';
 export const AI_ENDPOINT = (model: string) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
 const KEY_STORE = 'app.geminiKey';
+// لو المستخدم حط المفتاح في تطبيق فانتزي (نفس الدومين) من قبل، بنستخدمه هنا كمان
+// وننقله لمفتاح «هتوصل» نفسه — عشان مايحتاجش يلزق المفتاح تاني.
+const KEY_FALLBACK = 'fantasy-arab.geminikey.v1';
 const MODEL_STORE = 'app.aiModel';
 
 // المفتاح بياخده التطبيق من جهاز المستخدم (localStorage) — عشان ميتحطّش في الكود المنشور
 export function getKey(): string {
   if (AI_API_KEY.trim()) return AI_API_KEY.trim();
-  try { return (localStorage.getItem(KEY_STORE) || '').trim(); } catch { return ''; }
+  try {
+    const own = (localStorage.getItem(KEY_STORE) || '').trim();
+    if (own) return own;
+    const shared = (localStorage.getItem(KEY_FALLBACK) || '').trim();
+    if (shared) { localStorage.setItem(KEY_STORE, shared); return shared; }
+    return '';
+  } catch { return ''; }
 }
 export function setKey(k: string) {
   try { localStorage.setItem(KEY_STORE, k.trim()); } catch { /* التخزين مقفول */ }
